@@ -1,0 +1,157 @@
+/* ===== APP-SPECIFIC OVERRIDES ===== */
+
+/* Ensure forms in auth pages are properly styled */
+.auth-form-container form input,
+.auth-form-container form select {
+  margin-bottom: 0;
+}
+
+/* Dashboard specific adjustments */
+.dashboard-container h2 {
+  margin-bottom: 1.5rem;
+}
+
+/* Table overflow handling */
+.table-container {
+  overflow-x: auto;
+  border-radius: var(--border-radius);
+  margin-bottom: 1.5rem;
+}
+
+/* Exam page specific styling */
+.exam-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.progress-info {
+  color: var(--gray-500);
+  font-size: 0.875rem;
+}
+
+/* Form row layout for better organization */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Teacher stats page */
+.stats-filters {
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--gray-200);
+}
+
+/* Question management */
+.question-list {
+  margin-top: 2rem;
+}
+
+.question-item {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.question-item h4 {
+  margin-bottom: 1rem;
+  color: var(--gray-900);
+}
+
+.question-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.question-option {
+  padding: 0.5rem;
+  background: var(--gray-50);
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+}
+
+.question-option.correct {
+  background: rgba(5, 150, 105, 0.1);
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* Success/Error messages */
+.message {
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  margin: 1rem 0;
+  font-weight: 500;
+}
+
+.message.success {
+  background: #f0fdf4;
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.message.error {
+  background: #fef2f2;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .form-actions {
+    justify-content: stretch;
+  }
+
+  .form-actions button {
+    flex: 1;
+  }
+
+  .question-options {
+    grid-template-columns: 1fr;
+  }
+
+  .exam-progress {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Print styles */
+@media print {
+  .dashboard-actions,
+  .navbar,
+  button:not(.print-keep) {
+    display: none !important;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid var(--gray-300);
+  }
+
+  body {
+    background: white;
+  }
+}
